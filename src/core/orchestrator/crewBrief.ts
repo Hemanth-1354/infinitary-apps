@@ -41,6 +41,7 @@ import {
   renderBranchFromCarriedLine,
   renderBranchFromLine,
   renderBuiltOnLine,
+  renderFiledAtLine,
   renderOperationShapeSection,
   renderPicturesSection,
   renderProgramPartSection,
@@ -271,6 +272,8 @@ export class CrewBrief {
     if (rigor) sections.push([renderRigorSection(rigor)]);
     this.stampAutonomy(taskId, repoId);
     const record = this.options.tasks.get(taskId);
+    if (record?.intent?.userWords && record.shape?.kind !== "review")
+      sections.push([renderFiledAtLine(record.createdAt)]);
     const policies = this.options.tasks.policiesOf(record);
     if (policies)
       sections.push([
