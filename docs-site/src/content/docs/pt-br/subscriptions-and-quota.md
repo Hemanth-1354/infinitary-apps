@@ -29,7 +29,7 @@ source:
   "#custom-api":
     "77daca82a3b2677b"
   "#reasoning-on-your-own-server":
-    "fda4c9a1d406c7f4"
+    "3bc0204d7fbec8de"
   "#a-custom-apis-allowance":
     "cb66cde74bd78cbc"
   "#connections-from-a-file":
@@ -263,6 +263,8 @@ Se nenhuma resposta mostrar a configuração mudando o raciocínio do modelo, co
 Escolha **Padrão do modelo · nada é enviado** para pular a detecção. Nesse caso, ou se nada for encontrado, o Infinitary não envia configuração de raciocínio.
 O quadro **Modelos** mostra então o raciocínio dele como **Padrão do modelo**: o modelo raciocina, ou não, conforme o servidor decide.
 Se **Salvar** vir o modelo raciocinar mesmo assim, a linha dele mostra **Raciocina por conta própria**.
+Se o seu servidor recusar as configurações que o **Perfil de raciocínio** de um modelo envia, mas responder sem elas, **Salvar** avisa isso abaixo do raciocínio desse modelo e mantém o perfil que você escolheu.
+Pressione **Detectar ao verificar** ali para que Salvar procure em vez disso uma configuração que o servidor respeite; a **Retenção de cache** passa então para **Nenhuma**, já que a solicitação respondida não enviou nenhuma configuração de cache.
 
 ### A franquia de uma API personalizada {#a-custom-apis-allowance}
 

@@ -29,7 +29,7 @@ source:
   "#custom-api":
     "77daca82a3b2677b"
   "#reasoning-on-your-own-server":
-    "fda4c9a1d406c7f4"
+    "3bc0204d7fbec8de"
   "#a-custom-apis-allowance":
     "cb66cde74bd78cbc"
   "#connections-from-a-file":
@@ -263,6 +263,8 @@ Zeigt keine Antwort, dass die Einstellung das Denken des Modells ändert, etwa w
 Mit **Modellstandard · nichts gesendet** überspringst du die Suche. Bei dieser Wahl oder ohne Treffer sendet Infinitary keine Einstellung.
 Die **Modelltafel** zeigt seinen Denkaufwand dann als **Modellstandard**: Ob und wie viel das Modell denkt, entscheidet sein Server.
 Sieht **Speichern** das Modell trotzdem denken, zeigt seine Zeile **Denkt von sich aus**.
+Lehnt dein Server die Einstellungen ab, die das **Denkaufwand-Profil** eines Modells sendet, antwortet aber ohne sie, sagt **Speichern** das beim Denkaufwand dieses Modells und behält das gewählte Profil.
+Drück dort **Beim Prüfen ermitteln**, damit Speichern stattdessen eine vom Server beachtete Einstellung sucht; die **Cache-Aufbewahrung** steht dann auf **Keine**, weil die beantwortete Anfrage keine Cache-Einstellung gesendet hat.
 
 ### Das Kontingent einer eigenen API {#a-custom-apis-allowance}
 
