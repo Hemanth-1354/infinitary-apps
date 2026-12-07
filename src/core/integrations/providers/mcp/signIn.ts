@@ -84,6 +84,12 @@ export async function signInToServer(options: {
   resolve?: McpResolver;
 }): Promise<McpIssued> {
   const { name, server, network, signal } = options;
+  // The key a sign-in issues rides every later request to the server itself,
+  // so a server reached over plain http beyond this computer never signs in.
+  if (server.toLowerCase().startsWith("http:") && network !== "local")
+    throw new McpSignInError(
+      `${name} is at ${new URL(server).hostname} over plain http, and a sign-in needs https outside this computer.`,
+    );
   const guarded = guardedSignInFetch(network, options.resolve);
   // Each request ends at Cancel or when the sign-in stops answering, so a
   // silent address never holds Connect.

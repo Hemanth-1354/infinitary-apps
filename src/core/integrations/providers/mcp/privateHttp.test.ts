@@ -173,7 +173,39 @@ describe("MCP OAuth and action rules under private-network plain HTTP", () => {
         now: () => Date.now(),
         resolve,
       }),
-    ).rejects.toThrow(/over plain http, which Infinitary does not use\. It needs https/);
+    ).rejects.toThrow(
+      "Office OAuth is at auth.corp.internal over plain http, and a sign-in needs https outside this computer.",
+    );
+    expect(open).not.toHaveBeenCalled();
+  });
+
+  // Review of #292: a plain http server whose challenge names https documents
+  // would otherwise sign in and then carry its key over plain http.
+  it("refuses a plain http private server's sign-in even when its challenge names https documents", async () => {
+    const lookups: string[] = [];
+    const open = vi.fn();
+    await expect(
+      signInToServer({
+        name: "Office Wiki",
+        server: "http://10.0.0.5:8080/mcp",
+        network: "private",
+        challenge: {
+          resourceMetadataUrl: new URL(
+            "https://auth.corp.internal/.well-known/oauth-protected-resource",
+          ),
+        },
+        open,
+        signal: new AbortController().signal,
+        now: () => Date.now(),
+        resolve: async (hostname) => {
+          lookups.push(hostname);
+          return ["10.0.0.6"];
+        },
+      }),
+    ).rejects.toThrow(
+      "Office Wiki is at 10.0.0.5 over plain http, and a sign-in needs https outside this computer.",
+    );
+    expect(lookups).toEqual([]);
     expect(open).not.toHaveBeenCalled();
   });
 

@@ -245,7 +245,7 @@ describe("MCP private-network HTTP integration through pinned transport", () => 
         { name: "Private OAuth", runs: `http://oauth.corp.internal:${pin.targetPort}/mcp` },
         true,
       ),
-    ).rejects.toThrow(/over plain http, which Infinitary does not use\. It needs https/);
+    ).rejects.toThrow(/over plain http, and a sign-in needs https outside this computer/);
     expect(open).not.toHaveBeenCalled();
     expect(svc.view().integrations).toEqual([]);
 

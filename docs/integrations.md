@@ -244,7 +244,7 @@ Each item's summary carries the release's tag, name, repository, whether it is a
 
 ## MCP servers
 
-An MCP server is added by its name and what it runs (`src/core/integrations/providers/mcp/`, INF-781): a program and its arguments, or the server's https address.
+An MCP server is added by its name and what it runs (`src/core/integrations/providers/mcp/`, INF-781): a program and its arguments, the server's https address, or a plain http address on this computer or a private network.
 The name takes at most 64 characters and what it runs at most 2,048 (`INTEGRATION_NAME_MAX` and `MCP_RUNS_MAX` in `src/shared/integrations.ts`): Settings' form says which field is over before Connect can send, and the boundary's refusal of a longer one names the field and its limit (`parseInvokeRequest` in `src/shared/ipc.ts`).
 Each successful addition through Settings or `app_change` keeps its own completed operation and attributed Activity line, naming the added server; a refused addition writes neither.
 The binding speaks MCP through the SDK's second version (`@modelcontextprotocol/client`), which reaches a server in either protocol era, the 2025 one or 2026-07-28's; the first version stays for the in-process Claude tool server.
@@ -293,7 +293,7 @@ Its documents name where its sign-in lives (RFC 9728, RFC 8414); Infinitary regi
 PKCE (S256) ties the code to the sign-in, the state ties the browser's answer to the page, the issuer the browser brings back is checked (RFC 9207), and the keys are asked for this server alone (RFC 8707).
 A sign-in that does not let Infinitary register itself is refused in words saying it needs an app of the person's own, which Infinitary does not offer yet.
 Every request of the sign-in goes through `guardedSignInFetch`, ending at Cancel or after 30 seconds without an answer, at whatever address the documents name, since a sign-in often lives at another address than the server: each is https, resolves its name again, connects only to the checked addresses and follows no redirect.
-An address in a private network or on this computer is reached only when the server itself is there, and every sign-in address still requires https outside this computer (`checkSignInAddress` and `mcpSignInOffer` stay https-only even when the server itself runs over plain http on a private network); each address the documents name is checked before the browser opens.
+An address in a private network or on this computer is reached only when the server itself is there, and every sign-in address still requires https outside this computer (`checkSignInAddress` and `mcpSignInOffer` stay https-only), and a server reached over plain http beyond this computer never signs in, since the key it would issue rides every request to that server (`signInToServer`); each address the documents name is checked before the browser opens.
 
 Settings starts it: Connect on the MCP form, or one press on the Notion, Linear or Atlassian pick beside the MCP server chip, which fills the form and connects (`MCP_SIGN_IN_PICKS`); a pick hides while a row runs its address.
 Each sign-in is one attempt, named by an id the form makes (`attempt` on `inf:integrations:add`, or one the service makes) and given back in the view's `signingIn`.
