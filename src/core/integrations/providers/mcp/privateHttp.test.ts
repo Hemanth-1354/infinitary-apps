@@ -179,7 +179,7 @@ describe("MCP OAuth and action rules under private-network plain HTTP", () => {
     expect(open).not.toHaveBeenCalled();
   });
 
-  // Review of #292: a plain http server whose challenge names https documents
+  // A plain http server whose challenge names https documents
   // would otherwise sign in and then carry its key over plain http.
   it("refuses a plain http private server's sign-in even when its challenge names https documents", async () => {
     const lookups: string[] = [];
