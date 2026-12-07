@@ -1856,13 +1856,16 @@
 "integrationsMcpOfferButton" = "Ouvrir Intégrations";
 "integrationsMcpOfferNotNow" = "Pas maintenant";
 "integrationsMcpOfferOpen" = "Ouvrez Intégrations : le formulaire du serveur MCP est rempli, et se connecter ouvre la page de connexion.";
+"integrationsMcpPrivateHttpNotice" = "Le http brut envoie le trafic non chiffré sur le réseau ; utilisez https si le serveur le propose.";
 "integrationsMcpRenewOperation" = "Renouveler la connexion à %1$@ pour que ses outils continuent de fonctionner";
 "integrationsMcpRenewReason" = "Infinitary renouvelle votre connexion à %1$@ pour que ses outils continuent de fonctionner.";
 "integrationsMcpRenewResult" = "Une nouvelle clé d’accès %1$@, gardée seulement dans la mémoire de l’app";
 "integrationsMcpRevokeOperation" = "Demander à %1$@ d’oublier la connexion que vous avez retirée";
 "integrationsMcpRevokeReason" = "Infinitary demande à %1$@ d’oublier la connexion que vous avez retirée.";
 "integrationsMcpRevokeResult" = "Rien n’est gardé : la connexion y prend fin";
+"integrationsMcpRunsHint" = "Un programme et ses arguments, lancé sur cet ordinateur quand quelqu’un l’utilise, l’adresse https du serveur ou http brut sur cet ordinateur ou votre réseau privé.";
 "integrationsMcpRunsTooLong" = "Ce qu’il exécute peut contenir au plus %1$@ caractères.";
+"integrationsMcpUnencrypted" = "non chiffré";
 "integrationsPlaceChanges" = "Tout ajout ou toute modification dans %1$@";
 "integrationsPlaceRemovals" = "Toute suppression dans %1$@";
 "integrationsSignInAgain" = "Rouvrir la page";

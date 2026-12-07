@@ -25,6 +25,7 @@ import {
   type IntegrationsView,
   type IntegrationView,
   integrationRenameWords,
+  isUnencryptedMcpAddress,
   MCP_RUNS_MAX,
   MCP_SIGN_IN_PICKS,
   NOTICE_ACCEPTED,
@@ -1066,7 +1067,7 @@ function integrationRowView(
   };
 }
 
-function IntegrationRow({
+export function IntegrationRow({
   integration,
   client,
   onClient,
@@ -1099,6 +1100,9 @@ function IntegrationRow({
   onEditCommand?: ((trigger: HTMLButtonElement) => void) | undefined;
 }) {
   const row = integrationRowView(integration, way);
+  const unencrypted =
+    integration.kind === "mcp" &&
+    Boolean(integration.runs && isUnencryptedMcpAddress(integration.runs));
   const menu = useRef<HTMLSpanElement>(null);
   return (
     <div
@@ -1176,6 +1180,7 @@ function IntegrationRow({
         ) : (
           <Badge tone="ok">{row.badge}</Badge>
         )}
+        {unencrypted && <Badge tone="warn">{INTEGRATIONS_MCP_WORDS.unencrypted}</Badge>}
         <span className="fm-forges-sub">{integrationRowSub(integration, way)}</span>
       </span>
       <span className="fm-forges-action">
@@ -1615,7 +1620,7 @@ const TOO_LONG_STYLE = { fontSize: "var(--text-sm)", color: "var(--danger)" } as
  * hands both to the core, which starts the server, reads its tools and
  * answers the new row - or says, in the status line, why it could not.
  */
-function McpAddForm({
+export function McpAddForm({
   preset,
   attempts,
   waiting,
@@ -1643,6 +1648,7 @@ function McpAddForm({
   // The core's own limits, said under their field before Connect can send.
   const nameTooLong = name.trim().length > INTEGRATION_NAME_MAX;
   const runsTooLong = runs.trim().length > MCP_RUNS_MAX;
+  const unencrypted = isUnencryptedMcpAddress(runs);
   const ready = name.trim() !== "" && runs.trim() !== "" && !nameTooLong && !runsTooLong;
   const connect = async () => {
     if (!ready || connecting) return;
@@ -1711,7 +1717,11 @@ function McpAddForm({
           autoComplete="off"
           spellCheck={false}
           aria-invalid={runsTooLong || undefined}
-          aria-describedby={runsTooLong ? `${ids}-runs-long ${ids}-hint` : `${ids}-hint`}
+          aria-describedby={
+            [runsTooLong ? `${ids}-runs-long` : "", `${ids}-hint`, unencrypted ? `${ids}-http-warn` : ""]
+              .filter(Boolean)
+              .join(" ")
+          }
           onChange={(event) => setRuns(event.target.value)}
         />
         {runsTooLong && (
@@ -1723,6 +1733,16 @@ function McpAddForm({
       <div id={`${ids}-hint`} style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)" }}>
         {here(INTEGRATIONS_MCP_WORDS.runsHint)}
       </div>
+      {unencrypted && (
+        <div
+          id={`${ids}-http-warn`}
+          data-integration-mcp-http-warning=""
+          role="note"
+          style={{ fontSize: "var(--text-sm)", color: "var(--warn)" }}
+        >
+          {INTEGRATIONS_MCP_WORDS.unencryptedNotice}
+        </div>
+      )}
       <span
         role="status"
         aria-live="polite"

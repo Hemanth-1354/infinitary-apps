@@ -1856,13 +1856,16 @@
 "integrationsMcpOfferButton" = "Integrationen öffnen";
 "integrationsMcpOfferNotNow" = "Nicht jetzt";
 "integrationsMcpOfferOpen" = "Öffne Integrationen: Das Formular für den MCP-Server ist ausgefüllt, und das Verbinden öffnet die Anmeldeseite.";
+"integrationsMcpPrivateHttpNotice" = "Einfaches http sendet Daten unverschlüsselt über das Netzwerk; verwende https, wenn der Server es anbietet.";
 "integrationsMcpRenewOperation" = "Die Anmeldung bei %1$@ erneuern, damit seine Werkzeuge weiter funktionieren";
 "integrationsMcpRenewReason" = "Infinitary erneuert deine Anmeldung bei %1$@, damit seine Werkzeuge weiter funktionieren.";
 "integrationsMcpRenewResult" = "Ein neuer Zugangsschlüssel für %1$@, nur im Speicher der App";
 "integrationsMcpRevokeOperation" = "%1$@ mitteilen, die entfernte Anmeldung zu vergessen";
 "integrationsMcpRevokeReason" = "Infinitary teilt %1$@ mit, die entfernte Anmeldung zu vergessen.";
 "integrationsMcpRevokeResult" = "Nichts wird behalten: Die Anmeldung endet dort";
+"integrationsMcpRunsHint" = "Ein Programm mit seinen Argumenten, das auf diesem Computer gestartet wird, wenn es jemand nutzt, die https-Adresse des Servers oder einfaches http auf diesem Computer oder in deinem privaten Netzwerk.";
 "integrationsMcpRunsTooLong" = "Was er ausführt, darf höchstens %1$@ Zeichen lang sein.";
+"integrationsMcpUnencrypted" = "unverschlüsselt";
 "integrationsPlaceChanges" = "Jedes Hinzufügen oder Ändern in %1$@";
 "integrationsPlaceRemovals" = "Jedes Entfernen in %1$@";
 "integrationsSignInAgain" = "Seite erneut öffnen";

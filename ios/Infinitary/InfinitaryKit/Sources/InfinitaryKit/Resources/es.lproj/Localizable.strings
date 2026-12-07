@@ -1856,13 +1856,16 @@
 "integrationsMcpOfferButton" = "Abrir Integraciones";
 "integrationsMcpOfferNotNow" = "Ahora no";
 "integrationsMcpOfferOpen" = "Abre Integraciones: el formulario del servidor MCP ya está completo, y al conectar se abre la página de inicio de sesión.";
+"integrationsMcpPrivateHttpNotice" = "El http plano envía el tráfico sin cifrar por la red; usa https si el servidor lo ofrece.";
 "integrationsMcpRenewOperation" = "Renovar el inicio de sesión en %1$@ para que sus herramientas sigan funcionando";
 "integrationsMcpRenewReason" = "Infinitary renueva tu inicio de sesión en %1$@ para que sus herramientas sigan funcionando.";
 "integrationsMcpRenewResult" = "Una nueva clave de acceso de %1$@, guardada solo en la memoria de la app";
 "integrationsMcpRevokeOperation" = "Pedir a %1$@ que olvide el inicio de sesión que quitaste";
 "integrationsMcpRevokeReason" = "Infinitary pide a %1$@ que olvide el inicio de sesión que quitaste.";
 "integrationsMcpRevokeResult" = "No se guarda nada: el inicio de sesión termina allí";
+"integrationsMcpRunsHint" = "Un programa y sus argumentos, iniciado en esta computadora cuando alguien lo usa, la dirección https del servidor o http plano en esta computadora o en tu red privada.";
 "integrationsMcpRunsTooLong" = "Lo que ejecuta puede tener como máximo %1$@ caracteres.";
+"integrationsMcpUnencrypted" = "sin cifrar";
 "integrationsPlaceChanges" = "Cualquier adición o cambio en %1$@";
 "integrationsPlaceRemovals" = "Cualquier eliminación en %1$@";
 "integrationsSignInAgain" = "Abrir la página otra vez";

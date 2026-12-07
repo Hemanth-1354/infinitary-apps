@@ -1856,13 +1856,16 @@
 "integrationsMcpOfferButton" = "فتح التكاملات";
 "integrationsMcpOfferNotNow" = "ليس الآن";
 "integrationsMcpOfferOpen" = "افتح التكاملات: نموذج خادم MCP معبّأ، والاتصال يفتح صفحة تسجيل الدخول.";
+"integrationsMcpPrivateHttpNotice" = "يرسل HTTP العادي البيانات دون تشفير عبر الشبكة؛ استخدم https إذا كان الخادم يوفّره.";
 "integrationsMcpRenewOperation" = "تجديد تسجيل الدخول إلى %1$@ لتبقى أدواته تعمل";
 "integrationsMcpRenewReason" = "يجدد Infinitary تسجيل دخولك إلى %1$@ لتبقى أدواته تعمل.";
 "integrationsMcpRenewResult" = "مفتاح وصول جديد إلى %1$@، محفوظ في ذاكرة التطبيق فقط";
 "integrationsMcpRevokeOperation" = "إبلاغ %1$@ بنسيان تسجيل الدخول الذي أزلته";
 "integrationsMcpRevokeReason" = "يطلب Infinitary من %1$@ نسيان تسجيل الدخول الذي أزلته.";
 "integrationsMcpRevokeResult" = "لا يُحفظ شيء: ينتهي تسجيل الدخول هناك";
+"integrationsMcpRunsHint" = "برنامج ووسائطه يبدأ تشغيلهما على هذا الحاسوب عند استخدامه، أو عنوان https الخاص بالخادم، أو HTTP العادي على هذا الحاسوب أو شبكتك الخاصة.";
 "integrationsMcpRunsTooLong" = "يمكن أن يصل طول ما يشغّله إلى %1$@ حرفًا على الأكثر.";
+"integrationsMcpUnencrypted" = "غير مشفّر";
 "integrationsPlaceChanges" = "أي إضافة أو تغيير في %1$@";
 "integrationsPlaceRemovals" = "أي حذف في %1$@";
 "integrationsSignInAgain" = "فتح الصفحة مرة أخرى";

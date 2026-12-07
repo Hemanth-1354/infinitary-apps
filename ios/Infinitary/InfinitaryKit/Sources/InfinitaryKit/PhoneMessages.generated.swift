@@ -1935,13 +1935,16 @@ public enum PhoneMessages {
     public static func `integrationsMcpOfferButton`() -> String { PhoneWords.format("integrationsMcpOfferButton", []) }
     public static func `integrationsMcpOfferNotNow`() -> String { PhoneWords.format("integrationsMcpOfferNotNow", []) }
     public static func `integrationsMcpOfferOpen`() -> String { PhoneWords.format("integrationsMcpOfferOpen", []) }
+    public static func `integrationsMcpPrivateHttpNotice`() -> String { PhoneWords.format("integrationsMcpPrivateHttpNotice", []) }
     public static func `integrationsMcpRenewOperation`(`name`: String) -> String { PhoneWords.format("integrationsMcpRenewOperation", [`name`]) }
     public static func `integrationsMcpRenewReason`(`name`: String) -> String { PhoneWords.format("integrationsMcpRenewReason", [`name`]) }
     public static func `integrationsMcpRenewResult`(`name`: String) -> String { PhoneWords.format("integrationsMcpRenewResult", [`name`]) }
     public static func `integrationsMcpRevokeOperation`(`name`: String) -> String { PhoneWords.format("integrationsMcpRevokeOperation", [`name`]) }
     public static func `integrationsMcpRevokeReason`(`name`: String) -> String { PhoneWords.format("integrationsMcpRevokeReason", [`name`]) }
     public static func `integrationsMcpRevokeResult`() -> String { PhoneWords.format("integrationsMcpRevokeResult", []) }
+    public static func `integrationsMcpRunsHint`() -> String { PhoneWords.format("integrationsMcpRunsHint", []) }
     public static func `integrationsMcpRunsTooLong`(`max`: String) -> String { PhoneWords.format("integrationsMcpRunsTooLong", [`max`]) }
+    public static func `integrationsMcpUnencrypted`() -> String { PhoneWords.format("integrationsMcpUnencrypted", []) }
     public static func `integrationsPlaceChanges`(`project`: String) -> String { PhoneWords.format("integrationsPlaceChanges", [`project`]) }
     public static func `integrationsPlaceRemovals`(`project`: String) -> String { PhoneWords.format("integrationsPlaceRemovals", [`project`]) }
     public static func `integrationsSignInAgain`() -> String { PhoneWords.format("integrationsSignInAgain", []) }
@@ -8204,13 +8207,16 @@ extension PhoneWords {
         "integrationsMcpOfferButton": [],
         "integrationsMcpOfferNotNow": [],
         "integrationsMcpOfferOpen": [],
+        "integrationsMcpPrivateHttpNotice": [],
         "integrationsMcpRenewOperation": ["name"],
         "integrationsMcpRenewReason": ["name"],
         "integrationsMcpRenewResult": ["name"],
         "integrationsMcpRevokeOperation": ["name"],
         "integrationsMcpRevokeReason": ["name"],
         "integrationsMcpRevokeResult": [],
+        "integrationsMcpRunsHint": [],
         "integrationsMcpRunsTooLong": ["max"],
+        "integrationsMcpUnencrypted": [],
         "integrationsPlaceChanges": ["project"],
         "integrationsPlaceRemovals": ["project"],
         "integrationsSignInAgain": [],

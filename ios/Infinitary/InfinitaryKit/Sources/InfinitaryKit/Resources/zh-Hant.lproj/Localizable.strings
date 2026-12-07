@@ -1856,13 +1856,16 @@
 "integrationsMcpOfferButton" = "開啟整合";
 "integrationsMcpOfferNotNow" = "暫時不要";
 "integrationsMcpOfferOpen" = "開啟「整合」：MCP 伺服器表單已填好，連線後會開啟登入頁面。";
+"integrationsMcpPrivateHttpNotice" = "純 http 會在網路上以未加密的方式傳送流量；如果伺服器支援，請使用 https。";
 "integrationsMcpRenewOperation" = "續期 %1$@ 的登入，讓它的工具繼續可用";
 "integrationsMcpRenewReason" = "Infinitary 會續期你的 %1$@ 登入，讓它的工具繼續可用。";
 "integrationsMcpRenewResult" = "新的 %1$@ 存取金鑰，只保存在 App 的記憶體中";
 "integrationsMcpRevokeOperation" = "讓 %1$@ 忘記你移除的登入";
 "integrationsMcpRevokeReason" = "Infinitary 會讓 %1$@ 忘記你移除的登入。";
 "integrationsMcpRevokeResult" = "不保存任何內容：登入在那裡結束";
+"integrationsMcpRunsHint" = "一個程式和它的參數（有人使用時在這台電腦上啟動）、伺服器的 https 位址，或這台電腦或你私人網路上的純 http 位址。";
 "integrationsMcpRunsTooLong" = "執行內容最多 %1$@ 個字元。";
+"integrationsMcpUnencrypted" = "未加密";
 "integrationsPlaceChanges" = "%1$@ 中的任何新增或變更";
 "integrationsPlaceRemovals" = "%1$@ 中的任何刪除";
 "integrationsSignInAgain" = "重新開啟頁面";

@@ -283,7 +283,9 @@ export function mcpIntegration(
   ): Transport => {
     const runs = parseRuns(server.runs);
     if (runs.kind === "address") {
-      const destination = holdMcpDestination(runs.url, server.network ?? "public");
+      const destination = holdMcpDestination(runs.url, server.network ?? "public", {
+        allowPrivateHttp: true,
+      });
       const guarded = guardedMcpFetch(destination, options.resolve);
       // Listening for a sign-in's ask sends no key: it is what a server says
       // before anyone has signed in.
@@ -1039,7 +1041,9 @@ export function mcpIntegration(
             "Runs names a key kept in Secrets: write the key itself, and Infinitary keeps it in Secrets for this server.",
           );
         if (parsed.kind === "address") {
-          network = (await readMcpDestination(parsed.url, options.resolve)).mode;
+          network = (
+            await readMcpDestination(parsed.url, options.resolve, { allowPrivateHttp: true })
+          ).mode;
           address = parsed.url;
         }
       } catch (error) {
