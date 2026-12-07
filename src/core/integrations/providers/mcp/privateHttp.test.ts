@@ -1,7 +1,7 @@
-import { ACTIONS } from "../../../../shared/actions";
 import { describe, expect, it, vi } from "vitest";
-import { IntegrationsService, IntegrationSettingsStore } from "../../index";
 import { scratchDir } from "../../../../../tests/helpers/scratchDirs";
+import { ACTIONS } from "../../../../shared/actions";
+import { IntegrationSettingsStore, IntegrationsService } from "../../index";
 import {
   checkSignInAddress,
   guardedMcpFetch,
@@ -62,9 +62,9 @@ describe("MCP private-network plain HTTP destination guard", () => {
       "loopback.local": ["127.0.0.1"],
     });
 
-    await expect(
-      readMcpDestination("http://nas.corp.internal:8080/mcp", resolve),
-    ).rejects.toThrow("Plain http is only for a server on this computer: use the server's https address.");
+    await expect(readMcpDestination("http://nas.corp.internal:8080/mcp", resolve)).rejects.toThrow(
+      "Plain http is only for a server on this computer: use the server's https address.",
+    );
 
     for (const [address, hostname] of [
       ["http://nas.corp.internal:8080/mcp", "nas.corp.internal"],
@@ -191,11 +191,9 @@ describe("MCP OAuth and action rules under private-network plain HTTP", () => {
     const offer = ACTIONS["integration-add"].offer;
     expect(offer).toBeDefined();
     expect(() =>
-      offer!(
-        { kind: "mcp", name: "Office", runs: "http://192.168.1.50/mcp" },
-        service.view(),
-        { platform: process.platform },
-      ),
+      offer!({ kind: "mcp", name: "Office", runs: "http://192.168.1.50/mcp" }, service.view(), {
+        platform: process.platform,
+      }),
     ).toThrow(/Only an MCP server at an https address signs in/);
   });
 });

@@ -640,9 +640,9 @@ function isLoopbackHost(rawHostname: string): boolean {
   if (!host) return false;
   if (host === "localhost" || host.endsWith(".localhost") || host === "::1") return true;
   if (/^127\.\d+\.\d+\.\d+$/.test(host)) return true;
-  const v4Mapped = /^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/.exec(host);
-  if (v4Mapped) return (Number.parseInt(v4Mapped[1]!, 16) >> 8) === 127;
-  return false;
+  // The URL parser writes an IPv4-mapped address in hex: [::ffff:127.0.0.1] is ::ffff:7f00:1.
+  const high = /^::ffff:([0-9a-f]{1,4}):[0-9a-f]{1,4}$/.exec(host)?.[1];
+  return high !== undefined && Number.parseInt(high, 16) >> 8 === 127;
 }
 
 /**

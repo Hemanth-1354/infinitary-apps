@@ -25,7 +25,6 @@ import {
   type IntegrationsView,
   type IntegrationView,
   integrationRenameWords,
-  isUnencryptedMcpAddress,
   MCP_RUNS_MAX,
   MCP_SIGN_IN_PICKS,
   NOTICE_ACCEPTED,
@@ -72,6 +71,7 @@ import {
 } from "./GoogleClientSetup";
 import { ActionPlaceKept, ActionPlaces, TaskYeses } from "./IntegrationPlaces";
 import { McpCommandEditor } from "./McpCommandEditor";
+import { McpHttpWarning, McpUnencryptedBadge } from "./McpHttpNotice";
 import { OutsideDataRow } from "./OutsideDataRow";
 import { PrivateSitesSection } from "./PrivateSitesSection";
 import {
@@ -1100,9 +1100,6 @@ export function IntegrationRow({
   onEditCommand?: ((trigger: HTMLButtonElement) => void) | undefined;
 }) {
   const row = integrationRowView(integration, way);
-  const unencrypted =
-    integration.kind === "mcp" &&
-    Boolean(integration.runs && isUnencryptedMcpAddress(integration.runs));
   const menu = useRef<HTMLSpanElement>(null);
   return (
     <div
@@ -1180,7 +1177,7 @@ export function IntegrationRow({
         ) : (
           <Badge tone="ok">{row.badge}</Badge>
         )}
-        {unencrypted && <Badge tone="warn">{INTEGRATIONS_MCP_WORDS.unencrypted}</Badge>}
+        <McpUnencryptedBadge integration={integration} />
         <span className="fm-forges-sub">{integrationRowSub(integration, way)}</span>
       </span>
       <span className="fm-forges-action">
@@ -1648,7 +1645,6 @@ export function McpAddForm({
   // The core's own limits, said under their field before Connect can send.
   const nameTooLong = name.trim().length > INTEGRATION_NAME_MAX;
   const runsTooLong = runs.trim().length > MCP_RUNS_MAX;
-  const unencrypted = isUnencryptedMcpAddress(runs);
   const ready = name.trim() !== "" && runs.trim() !== "" && !nameTooLong && !runsTooLong;
   const connect = async () => {
     if (!ready || connecting) return;
@@ -1717,11 +1713,7 @@ export function McpAddForm({
           autoComplete="off"
           spellCheck={false}
           aria-invalid={runsTooLong || undefined}
-          aria-describedby={
-            [runsTooLong ? `${ids}-runs-long` : "", `${ids}-hint`, unencrypted ? `${ids}-http-warn` : ""]
-              .filter(Boolean)
-              .join(" ")
-          }
+          aria-describedby={runsTooLong ? `${ids}-runs-long ${ids}-hint` : `${ids}-hint`}
           onChange={(event) => setRuns(event.target.value)}
         />
         {runsTooLong && (
@@ -1732,17 +1724,8 @@ export function McpAddForm({
       </div>
       <div id={`${ids}-hint`} style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)" }}>
         {here(INTEGRATIONS_MCP_WORDS.runsHint)}
+        <McpHttpWarning runs={runs} />
       </div>
-      {unencrypted && (
-        <div
-          id={`${ids}-http-warn`}
-          data-integration-mcp-http-warning=""
-          role="note"
-          style={{ fontSize: "var(--text-sm)", color: "var(--warn)" }}
-        >
-          {INTEGRATIONS_MCP_WORDS.unencryptedNotice}
-        </div>
-      )}
       <span
         role="status"
         aria-live="polite"

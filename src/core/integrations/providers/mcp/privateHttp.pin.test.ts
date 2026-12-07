@@ -28,8 +28,7 @@ vi.mock("node:http", async (importOriginal) => {
     optsOrCb?: RequestOptions | ((res: IncomingMessage) => void),
     maybeCb?: (res: IncomingMessage) => void,
   ) => {
-    const options =
-      typeof optsOrCb === "function" ? ({} as RequestOptions) : (optsOrCb ?? {});
+    const options = typeof optsOrCb === "function" ? ({} as RequestOptions) : (optsOrCb ?? {});
     const cb = typeof optsOrCb === "function" ? optsOrCb : maybeCb;
     const url = input instanceof URL ? input : new URL(String(input));
 
@@ -85,7 +84,9 @@ describe("MCP private-network HTTP integration through pinned transport", () => 
     const db = openInMemoryDatabase();
     const tasks = new TaskService({ db, strict: true });
     seedTask(tasks, { id: "task-priv-1", title: "Read intranet notes", status: "idle" });
-    cleanup.push(async () => db.close());
+    cleanup.push(async () => {
+      db.close();
+    });
 
     const makeService = () => {
       let svc: IntegrationsService | undefined;
@@ -122,7 +123,11 @@ describe("MCP private-network HTTP integration through pinned transport", () => 
 
     // Verify private network class was persisted in mcp.json and pinned lookup resolved to 192.168.1.50.
     const saved = new McpServerStore(root).read();
-    expect(saved?.[0]).toMatchObject({ id: "mcp-office-notes", runs: privateRuns, network: "private" });
+    expect(saved?.[0]).toMatchObject({
+      id: "mcp-office-notes",
+      runs: privateRuns,
+      network: "private",
+    });
     expect(pin.lookups.length).toBeGreaterThan(0);
     expect(pin.lookups.every((call) => call.addresses.includes("192.168.1.50"))).toBe(true);
 
@@ -150,7 +155,11 @@ describe("MCP private-network HTTP integration through pinned transport", () => 
     expect(change.text).toContain("The app raised its approval card");
     expect(http.book.notes).not.toContain("Private HTTP note");
     const ask = tasks.get("task-priv-1")?.delivery?.writeAsks?.[0];
-    expect(ask).toMatchObject({ kind: "integration", integration: "mcp-office-notes", action: "add_note" });
+    expect(ask).toMatchObject({
+      kind: "integration",
+      integration: "mcp-office-notes",
+      action: "add_note",
+    });
     const click = await service.sendAsk("task-priv-1", ask?.id ?? "");
     expect(click.outcome).toEqual({ kind: "ran" });
     expect(http.book.notes).toContain("Private HTTP note");

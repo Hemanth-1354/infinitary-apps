@@ -19,7 +19,9 @@ function mcpRow(runs: string, overrides: Partial<IntegrationView> = {}): Integra
     account: null,
     health: "ok",
     paused: false,
-    actions: [{ name: "list_notes", label: "List notes", effect: "reads", rule: "ask", enabled: true }],
+    actions: [
+      { name: "list_notes", label: "List notes", effect: "reads", rule: "ask", enabled: true },
+    ],
     events: [],
     ...overrides,
   };
