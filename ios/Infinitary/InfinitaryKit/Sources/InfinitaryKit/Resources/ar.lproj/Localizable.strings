@@ -258,6 +258,8 @@
 "accountsCustomApiPriceName" = "الاسم المعروض";
 "accountsCustomApiPriceOutput" = "المخرجات";
 "accountsCustomApiPriceTitle" = "الاسم والسعر";
+"accountsCustomApiProfileRefused" = "رفض الخادم الإعدادات التي يرسلها %1$@، وردّ من دونها.";
+"accountsCustomApiProfileRefusedSaid" = "رفض الخادم الإعدادات التي يرسلها %1$@، وردّ من دونها. قال: «%2$@»";
 "accountsCustomApiProfilesFailed" = "تعذّرت قراءة ملفات القدرات. أغلق هذه الاستمارة وأعد فتحها لتحاول مرة أخرى.";
 "accountsCustomApiProtocol" = "بروتوكول API";
 "accountsCustomApiRateLimit" = "يحدّ الخادم من الطلبات الآن. انتظر لحظة، ثم اضغط «حفظ» مرة أخرى.";

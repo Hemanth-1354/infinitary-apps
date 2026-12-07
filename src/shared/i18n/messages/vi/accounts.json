@@ -270,6 +270,8 @@
   "accountsCustomApiPriceName": "Tên hiển thị",
   "accountsCustomApiPriceOutput": "Đầu ra",
   "accountsCustomApiPriceTitle": "Tên và giá",
+  "accountsCustomApiProfileRefused": "Máy chủ đã từ chối các cài đặt mà {profile} gửi, và đã phản hồi khi không có chúng.",
+  "accountsCustomApiProfileRefusedSaid": "Máy chủ đã từ chối các cài đặt mà {profile} gửi, và đã phản hồi khi không có chúng. Phản hồi: “{reason}”",
   "accountsCustomApiProfilesFailed": "Không thể đọc các cấu hình năng lực. Hãy đóng và mở lại biểu mẫu này để thử lại.",
   "accountsCustomApiProtocol": "Giao thức API",
   "accountsCustomApiRateLimit": "Máy chủ hiện đang giới hạn số lượng yêu cầu. Hãy đợi một lát, rồi nhấn Lưu lại.",

@@ -258,6 +258,8 @@
 "accountsCustomApiPriceName" = "Display name";
 "accountsCustomApiPriceOutput" = "Output";
 "accountsCustomApiPriceTitle" = "Name and price";
+"accountsCustomApiProfileRefused" = "The server refused the settings %1$@ sends, and answered without them.";
+"accountsCustomApiProfileRefusedSaid" = "The server refused the settings %1$@ sends, and answered without them. It said: “%2$@”";
 "accountsCustomApiProfilesFailed" = "Capability profiles could not be read. Close and reopen this form to try again.";
 "accountsCustomApiProtocol" = "API protocol";
 "accountsCustomApiRateLimit" = "The server is limiting requests right now. Wait a moment, then press Save again.";

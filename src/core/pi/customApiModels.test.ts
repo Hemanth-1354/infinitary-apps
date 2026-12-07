@@ -110,8 +110,15 @@ it("lists a model only pi.dev's catalog holds, fetched with no key for the conne
     protocol: "anthropic-messages",
     cacheRetentions: ["none", "short", "long"],
   });
-  // What Save captures is pi.dev's own reasoning settings, minus its fallback list.
-  const { allowedFallbackModels: _, ...compat } = PI_DEV_ONLY.compat;
+  // What Save captures is pi.dev's own reasoning settings, minus its fallback
+  // list and the per-message markers Pi sends only behind a beta header (#328).
+  const {
+    allowedFallbackModels: _fallback,
+    supportsMidConvoEffort: _effort,
+    supportsMidConvoSystemMessages: _system,
+    supportsMidConvoToolChanges: _tools,
+    ...compat
+  } = PI_DEV_ONLY.compat;
   expect(
     customCapabilities("anthropic-messages", "anthropic/claude-pi-dev-only-stand-in", catalog),
   ).toEqual({

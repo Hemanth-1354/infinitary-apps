@@ -270,6 +270,8 @@
   {"said":{"m":"accountsCustomApiPriceName"},"words":"Display name"},
   {"said":{"m":"accountsCustomApiPriceOutput"},"words":"Output"},
   {"said":{"m":"accountsCustomApiPriceTitle"},"words":"Name and price"},
+  {"said":{"m":"accountsCustomApiProfileRefused","a":{"profile":"‹profile›"}},"words":"The server refused the settings ‹profile› sends, and answered without them."},
+  {"said":{"m":"accountsCustomApiProfileRefusedSaid","a":{"profile":"‹profile›","reason":"‹reason›"}},"words":"The server refused the settings ‹profile› sends, and answered without them. It said: “‹reason›”"},
   {"said":{"m":"accountsCustomApiProfilesFailed"},"words":"Capability profiles could not be read. Close and reopen this form to try again."},
   {"said":{"m":"accountsCustomApiProtocol"},"words":"API protocol"},
   {"said":{"m":"accountsCustomApiRateLimit"},"words":"The server is limiting requests right now. Wait a moment, then press Save again."},

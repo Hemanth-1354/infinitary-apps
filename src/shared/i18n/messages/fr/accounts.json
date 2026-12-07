@@ -276,6 +276,8 @@
   "accountsCustomApiPriceName": "Nom affiché",
   "accountsCustomApiPriceOutput": "Sortie",
   "accountsCustomApiPriceTitle": "Nom et prix",
+  "accountsCustomApiProfileRefused": "Le serveur a refusé les réglages qu’envoie {profile}, et a répondu sans eux.",
+  "accountsCustomApiProfileRefusedSaid": "Le serveur a refusé les réglages qu’envoie {profile}, et a répondu sans eux. Il a répondu : « {reason} »",
   "accountsCustomApiProfilesFailed": "Les profils de capacités n’ont pas pu être lus. Fermez et rouvrez ce formulaire pour réessayer.",
   "accountsCustomApiProtocol": "Protocole d’API",
   "accountsCustomApiRateLimit": "Le serveur limite les requêtes en ce moment. Patientez un instant, puis appuyez de nouveau sur Enregistrer.",

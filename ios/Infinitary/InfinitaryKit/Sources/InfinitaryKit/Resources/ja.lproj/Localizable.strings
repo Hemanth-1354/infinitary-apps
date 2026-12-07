@@ -258,6 +258,8 @@
 "accountsCustomApiPriceName" = "表示名";
 "accountsCustomApiPriceOutput" = "出力";
 "accountsCustomApiPriceTitle" = "名前と価格";
+"accountsCustomApiProfileRefused" = "サーバーは %1$@ が送る設定を拒否し、その設定なしでは応答しました。";
+"accountsCustomApiProfileRefusedSaid" = "サーバーは %1$@ が送る設定を拒否し、その設定なしでは応答しました。理由:「%2$@」";
 "accountsCustomApiProfilesFailed" = "機能プロファイルを読み取れませんでした。このフォームを閉じて開き直し、もう一度お試しください。";
 "accountsCustomApiProtocol" = "API プロトコル";
 "accountsCustomApiRateLimit" = "サーバーが現在リクエストを制限しています。少し待ってから、もう一度「保存」を押してください。";

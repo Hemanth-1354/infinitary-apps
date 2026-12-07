@@ -270,6 +270,8 @@
   "accountsCustomApiPriceName": "顯示名稱",
   "accountsCustomApiPriceOutput": "輸出",
   "accountsCustomApiPriceTitle": "名稱和價格",
+  "accountsCustomApiProfileRefused": "伺服器拒絕了 {profile} 傳送的設定，去掉這些設定後則有回覆。",
+  "accountsCustomApiProfileRefusedSaid": "伺服器拒絕了 {profile} 傳送的設定，去掉這些設定後則有回覆。它的回覆：「{reason}」",
   "accountsCustomApiProfilesFailed": "無法讀取功能設定檔。請關閉後重新開啟這個表單再試一次。",
   "accountsCustomApiProtocol": "API 通訊協定",
   "accountsCustomApiRateLimit": "伺服器目前正在限制要求。請稍候片刻，再按一次「儲存」。",
