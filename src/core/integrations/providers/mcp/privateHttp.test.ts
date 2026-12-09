@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../../../tests/helpers/scratchDirs";
 import { ACTIONS } from "../../../../shared/actions";
+import { MCP_OWN_APP_PORT } from "../../../../shared/integrations";
 import { IntegrationSettingsStore, IntegrationsService } from "../../index";
 import {
   checkSignInAddress,
@@ -172,6 +173,7 @@ describe("MCP OAuth and action rules under private-network plain HTTP", () => {
         signal: new AbortController().signal,
         now: () => Date.now(),
         resolve,
+        appPort: MCP_OWN_APP_PORT,
       }),
     ).rejects.toThrow(
       "Office OAuth is at auth.corp.internal over plain http, and a sign-in needs https outside this computer.",
@@ -201,6 +203,7 @@ describe("MCP OAuth and action rules under private-network plain HTTP", () => {
           lookups.push(hostname);
           return ["10.0.0.6"];
         },
+        appPort: MCP_OWN_APP_PORT,
       }),
     ).rejects.toThrow(
       "Office Wiki is at 10.0.0.5 over plain http, and a sign-in needs https outside this computer.",

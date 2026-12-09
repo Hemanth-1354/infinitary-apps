@@ -8,7 +8,8 @@ import {
 } from "@shared/integrations";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { IntegrationRow, McpAddForm } from "./IntegrationsTab";
+import { IntegrationRow } from "./IntegrationsTab";
+import { McpAddForm } from "./McpAddForm";
 
 function mcpRow(runs: string, overrides: Partial<IntegrationView> = {}): IntegrationView {
   return {
@@ -94,6 +95,7 @@ describe("Settings -> Integrations MCP private plain HTTP UX", () => {
       <McpAddForm
         preset={{ server: { name: "Office", runs: "http://192.168.1.50:8080/mcp" }, go: false }}
         attempts
+        ownApps
         waiting={null}
         onSigningIn={() => {}}
         onAdded={() => {}}
@@ -116,6 +118,7 @@ describe("Settings -> Integrations MCP private plain HTTP UX", () => {
         <McpAddForm
           preset={{ server: { name: "Safe", runs: quietRuns }, go: false }}
           attempts
+          ownApps
           waiting={null}
           onSigningIn={() => {}}
           onAdded={() => {}}
@@ -138,6 +141,7 @@ describe("Settings -> Integrations MCP private plain HTTP UX", () => {
           <McpAddForm
             preset={{ server: { name: "Office", runs: "http://192.168.1.50:8080/mcp" }, go: false }}
             attempts
+            ownApps
             waiting={null}
             onSigningIn={() => {}}
             onAdded={() => {}}
