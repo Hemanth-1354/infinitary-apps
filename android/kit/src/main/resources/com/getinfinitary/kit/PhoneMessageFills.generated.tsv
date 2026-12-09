@@ -424,8 +424,8 @@ batchesPanelAfter	number
 batchesPanelBatchTitle	count,number	count
 batchesPanelChecking	duration	
 batchesPanelCheckingFix	key	
+batchesPanelCheckingFixFor	duration	
 batchesPanelChecksFull	failed,passed,running,time	
-batchesPanelChecksPassed	passed,total	
 batchesPanelChecksUnread		
 batchesPanelClosed		
 batchesPanelClosedNumber	number	
@@ -436,10 +436,16 @@ batchesPanelColumnFormed
 batchesPanelColumnHeld		
 batchesPanelColumnTook		
 batchesPanelCombining		
+batchesPanelCountFailed	count	
+batchesPanelCountPassed	count	
+batchesPanelCountRunning	count	
 batchesPanelEmpty		
 batchesPanelEndedTook	time,took	
 batchesPanelFailedNames	names	
 batchesPanelFix	keys	
+batchesPanelFixRunFailed	key	
+batchesPanelFixRunPassed	key	
+batchesPanelFixRunRunningFailed	key	
 batchesPanelHeld	duration	
 batchesPanelHoldChecks	time	
 batchesPanelHoldMergeWay	time	
@@ -529,6 +535,10 @@ batchesPanelWaitsRepair
 batchesPanelWaitsRepairAhead	key	
 batchesPanelWhoApprove	key	
 batchesPanelWhoCard	key	
+batchesPanelWhoFixFailed	key	
+batchesPanelWhoFixPassed	key	
+batchesPanelWhoFixRunning	key	
+batchesPanelWhoFixRunningFailed	key	
 batchesPanelWhoFixing	key	
 batchesPanelWhoNoWay		
 batchesPanelWhoNone		
@@ -1537,6 +1547,7 @@ devicesPackageOnlyRetry
 devicesPackageOnlyUpdate		
 devicesPackageOrderCard		
 devicesPackageOrderMatch		
+devicesPhoneTailscaleOnlyPhone		
 devicesReachAskAgain		
 devicesReachCheck		
 devicesReachCheckNoKey	port	
@@ -2131,6 +2142,7 @@ knowledgePanelDirectionCount	count	count
 knowledgePanelDirectionDates	created,updated	
 knowledgePanelDirectionEyebrow	revision	
 knowledgePanelDirectionHistoryNote		
+knowledgePanelDirectionLabel	text	
 knowledgePanelDirectionNote		
 knowledgePanelDirectionRetiredRevision		
 knowledgePanelDirectionRevisionHead	op,revision,when	
@@ -2258,6 +2270,7 @@ knowledgePanelSaidProject
 knowledgePanelSaidRevisionOpened	revision	
 knowledgePanelSaidSelected		
 knowledgePanelSaidShownOnGraph		
+knowledgePanelScopeEverywhere		
 knowledgePanelSectionEvidence		
 knowledgePanelSectionHistory		
 knowledgePanelSectionOverview		
@@ -3814,6 +3827,7 @@ secretsAllowTask
 secretsApprovalAllowed		
 secretsApprovalAlways		
 secretsApprovalAlwaysOn	computer	
+secretsApprovalAlwaysProject		
 secretsApprovalAskedApp		
 secretsApprovalCannotConfirm		
 secretsApprovalChanged		
@@ -3916,6 +3930,10 @@ secretsBringPicks
 secretsBringReplaces	version	
 secretsDeny		
 secretsDevicesNeedsWindowsHello	name	
+secretsEnrollConfirmHere		
+secretsEnrollConfirmOn	computer,home	
+secretsEnrollConfirmReason	device,home	
+secretsEnrollHomeReason	device	
 secretsHistoryExportTitle		
 secretsKeyOpenTitle		
 secretsKeySaveMessage		
@@ -3933,6 +3951,7 @@ secretsPcNotConfirmed
 secretsPcNotSetUp	home	
 secretsPcSaveOnHome	home	
 secretsWindowAdded	computer,secret	
+secretsWindowApprover	computer,device	
 secretsWindowCancelled	computer,secret	
 secretsWindowEnded	computer,secret	
 secretsWindowForgot	computer,secret	
@@ -4328,12 +4347,23 @@ settingsDevicesAbilityControlLine
 settingsDevicesAbilityControlNamed	device	
 settingsDevicesAbilityFixedAnotherUser	device	
 settingsDevicesAbilityFixedJoinedBefore		
+settingsDevicesAbilityFixedNoOtherComputer		
 settingsDevicesAbilityFixedOwnFirstMate		
 settingsDevicesAbilityFixedPhone		
+settingsDevicesAbilityFixedRemoving		
 settingsDevicesAbilityFixedRunnerWork		
 settingsDevicesAbilityFixedRunsFirstMate		
 settingsDevicesAbilityFixedSameComputer		
+settingsDevicesAbilityFixedSettling		
 settingsDevicesAbilityKeepOn		
+settingsDevicesAbilityRun		
+settingsDevicesAbilityRunHereLine		
+settingsDevicesAbilityRunLine		
+settingsDevicesAbilityRunNamed	device	
+settingsDevicesAbilityRuns		
+settingsDevicesAbilityRunsHereLine		
+settingsDevicesAbilityRunsLine		
+settingsDevicesAbilityRunsNamed	device	
 settingsDevicesAbilityTurnOff		
 settingsDevicesAbilityUnreadable		
 settingsDevicesAbilityWork		
@@ -4400,6 +4430,7 @@ settingsDevicesControllingNow
 settingsDevicesControlsOnly		
 settingsDevicesCopied		
 settingsDevicesCopyCommandFailed		
+settingsDevicesCopyLastSwitch	device	
 settingsDevicesCopyLinkFailed		
 settingsDevicesDone		
 settingsDevicesExpiredCommand		
@@ -4419,6 +4450,7 @@ settingsDevicesJoinedToday	time
 settingsDevicesJoinedYesterday	time	
 settingsDevicesKeepFailed		
 settingsDevicesKeepIt		
+settingsDevicesKeepsCopyOnly		
 settingsDevicesLabel		
 settingsDevicesLastAbilityAsk	device	
 settingsDevicesLeaveAndAdd		
@@ -4456,9 +4488,11 @@ settingsDevicesMatchNamed	device
 settingsDevicesMoveCancel		
 settingsDevicesMoveChecking	device	
 settingsDevicesMoveCouldNot	device	
-settingsDevicesMoveHere		
 settingsDevicesMoveHereNamed	device	
 settingsDevicesMoveKeepWaiting		
+settingsDevicesMoveLeavesBoth		
+settingsDevicesMoveLeavesNoControl		
+settingsDevicesMoveLeavesNoRun		
 settingsDevicesMoveLookForSpace		
 settingsDevicesMoveMovedSecretsStayed	device	
 settingsDevicesMoveMovedSecretsWent	device	
@@ -4479,6 +4513,9 @@ settingsDevicesMoveStartHere
 settingsDevicesMoveStartHereConfirm		
 settingsDevicesMoveStartHereSure	device	
 settingsDevicesMoveStartedSecretsStay	device	
+settingsDevicesMoveSwitchesOn	device	
+settingsDevicesMoveTo	device	
+settingsDevicesMoveWhereAsk		
 settingsDevicesNoNewWork		
 settingsDevicesNoSignIns		
 settingsDevicesOtherAddress		
@@ -4539,6 +4576,7 @@ settingsDevicesRenameOwn	device
 settingsDevicesRenameSave		
 settingsDevicesRenameSay		
 settingsDevicesRowActions	device	
+settingsDevicesRunOffAsk	device,home	
 settingsDevicesRunningAs	user	
 settingsDevicesRuns	projects	
 settingsDevicesRunsNoProject		
@@ -4583,7 +4621,6 @@ settingsDevicesStandbyCatchingUp	count	count
 settingsDevicesStandbyClose		
 settingsDevicesStandbyCopying		
 settingsDevicesStandbyInSync		
-settingsDevicesStandbyKeep		
 settingsDevicesStandbyKeepNamed	device	
 settingsDevicesStandbyKeepSecrets		
 settingsDevicesStandbyNeedsUpdate		
@@ -4613,6 +4650,8 @@ settingsDevicesTailscaleOff
 settingsDevicesTailscaleOffPlace	place	
 settingsDevicesTailscaleOnPlace	place	
 settingsDevicesTailscaleOtherTailnet	device,home,tailnet	
+settingsDevicesTailscalePhoneInApp		
+settingsDevicesTailscalePhoneTurnOn	device	
 settingsDevicesTailscaleSignIn		
 settingsDevicesTailscaleSignOut		
 settingsDevicesTailscaleStarting		
@@ -4672,6 +4711,7 @@ settingsFirstMatesRunsWork
 settingsFirstMatesSay		
 settingsFirstMatesSwitch		
 settingsFirstMatesSwitchNamed	name	
+settingsFirstMatesTakeOverNamed	name	
 settingsFontApp		
 settingsFontAppDescription		
 settingsFontCode		
@@ -5077,6 +5117,8 @@ settingsProjectsBatchAnswerRuleNote
 settingsProjectsBatchAnswerYourself		
 settingsProjectsBatchChanges		
 settingsProjectsBatchCheckingFix	key	
+settingsProjectsBatchCheckingFixFailed	key	
+settingsProjectsBatchCheckingFixPassed	key	
 settingsProjectsBatchFixRefused	key,reason	
 settingsProjectsBatchGap		
 settingsProjectsBatchGapDescription		
@@ -5102,6 +5144,10 @@ settingsProjectsBatchHeldTitleSetting
 settingsProjectsBatchHeldTitleStalled		
 settingsProjectsBatchHeldWhoApprove	key	
 settingsProjectsBatchHeldWhoCard	key	
+settingsProjectsBatchHeldWhoFixFailed	key	
+settingsProjectsBatchHeldWhoFixPassed	key	
+settingsProjectsBatchHeldWhoFixRunning	key	
+settingsProjectsBatchHeldWhoFixRunningFailed	key	
 settingsProjectsBatchHeldWhoFixing	key	
 settingsProjectsBatchHeldWhoNone		
 settingsProjectsBatchHeldWhoOwn	key	
@@ -5720,6 +5766,7 @@ settingsTakeOverButton
 settingsTakeOverCopy	home,name,when	
 settingsTakeOverCopyNone	name	
 settingsTakeOverFailed		
+settingsTakeOverFirstMateHere		
 settingsTakeOverLabel		
 settingsTakeOverLost	name	
 settingsTakeOverNeverTold	name	
@@ -6035,6 +6082,8 @@ settleFollowupDeferred
 settleFollowupDeferredSentence		
 settleFollowupFilingVerdict	verdict	
 settleIntoBranch	branch	
+settleLinesGenerated	lines	
+settleLinesGeneratedRest	lines	
 settleMerging		
 settleMergingAfterTurn		
 settleMergingChange	change	
